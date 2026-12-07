@@ -1,0 +1,302 @@
+{
+  "reference": {
+    "split": "train",
+    "n": 53751,
+    "oov_rate": 0.0591,
+    "linux_kernel_share": 0.0006
+  },
+  "psi_alert_threshold": 0.2,
+  "model": "logreg",
+  "windows": [
+    {
+      "window": "2024Q1",
+      "n": 8672,
+      "labelled_share": 0.9991,
+      "psi_description_length": 0.1162,
+      "psi_predicted_severity": 0.004,
+      "oov_rate": 0.0928,
+      "mean_confidence": 0.908,
+      "cna_label_share": 0.2713,
+      "linux_kernel_share": 0.0598,
+      "label_psi": {
+        "AV": 0.0041,
+        "AC": 0.0015,
+        "PR": 0.0172,
+        "UI": 0.0001,
+        "S": 0.0131,
+        "C": 0.0235,
+        "I": 0.0278,
+        "A": 0.049
+      },
+      "max_label_psi": 0.049,
+      "performance": {
+        "mean_metric_accuracy": 0.879,
+        "exact_vector_match": 0.4626,
+        "base_score_mae": 0.8413,
+        "severity_accuracy": 0.6876
+      },
+      "status": "watch"
+    },
+    {
+      "window": "2024Q2",
+      "n": 11691,
+      "labelled_share": 0.9615,
+      "psi_description_length": 0.2688,
+      "psi_predicted_severity": 0.0068,
+      "oov_rate": 0.2387,
+      "mean_confidence": 0.9014,
+      "cna_label_share": 0.4614,
+      "linux_kernel_share": 0.1468,
+      "label_psi": {
+        "AV": 0.0432,
+        "AC": 0.0166,
+        "PR": 0.0881,
+        "UI": 0.0062,
+        "S": 0.0048,
+        "C": 0.0448,
+        "I": 0.0448,
+        "A": 0.13
+      },
+      "max_label_psi": 0.13,
+      "performance": {
+        "mean_metric_accuracy": 0.8404,
+        "exact_vector_match": 0.363,
+        "base_score_mae": 1.055,
+        "severity_accuracy": 0.6332
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2024Q3",
+      "n": 8517,
+      "labelled_share": 0.9867,
+      "psi_description_length": 0.1514,
+      "psi_predicted_severity": 0.0026,
+      "oov_rate": 0.2302,
+      "mean_confidence": 0.8963,
+      "cna_label_share": 0.3042,
+      "linux_kernel_share": 0.1194,
+      "label_psi": {
+        "AV": 0.0106,
+        "AC": 0.0072,
+        "PR": 0.0568,
+        "UI": 0.0137,
+        "S": 0.0024,
+        "C": 0.0231,
+        "I": 0.0174,
+        "A": 0.0514
+      },
+      "max_label_psi": 0.0568,
+      "performance": {
+        "mean_metric_accuracy": 0.8659,
+        "exact_vector_match": 0.4172,
+        "base_score_mae": 0.9005,
+        "severity_accuracy": 0.6748
+      },
+      "status": "watch"
+    },
+    {
+      "window": "2024Q4",
+      "n": 11044,
+      "labelled_share": 0.9742,
+      "psi_description_length": 0.2382,
+      "psi_predicted_severity": 0.0069,
+      "oov_rate": 0.2197,
+      "mean_confidence": 0.9037,
+      "cna_label_share": 0.4939,
+      "linux_kernel_share": 0.0944,
+      "label_psi": {
+        "AV": 0.0109,
+        "AC": 0.0061,
+        "PR": 0.0615,
+        "UI": 0.0005,
+        "S": 0.0336,
+        "C": 0.042,
+        "I": 0.0543,
+        "A": 0.2007
+      },
+      "max_label_psi": 0.2007,
+      "performance": {
+        "mean_metric_accuracy": 0.8545,
+        "exact_vector_match": 0.383,
+        "base_score_mae": 0.9696,
+        "severity_accuracy": 0.6611
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2025Q1",
+      "n": 11943,
+      "labelled_share": 0.955,
+      "psi_description_length": 0.2307,
+      "psi_predicted_severity": 0.009,
+      "oov_rate": 0.1977,
+      "mean_confidence": 0.8998,
+      "cna_label_share": 0.5966,
+      "linux_kernel_share": 0.1121,
+      "label_psi": {
+        "AV": 0.0018,
+        "AC": 0.0119,
+        "PR": 0.0399,
+        "UI": 0.0003,
+        "S": 0.0504,
+        "C": 0.1297,
+        "I": 0.1516,
+        "A": 0.4237
+      },
+      "max_label_psi": 0.4237,
+      "performance": {
+        "mean_metric_accuracy": 0.8315,
+        "exact_vector_match": 0.3184,
+        "base_score_mae": 1.1233,
+        "severity_accuracy": 0.6056
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2025Q2",
+      "n": 11689,
+      "labelled_share": 0.9559,
+      "psi_description_length": 0.2642,
+      "psi_predicted_severity": 0.0244,
+      "oov_rate": 0.2118,
+      "mean_confidence": 0.8998,
+      "cna_label_share": 0.5817,
+      "linux_kernel_share": 0.103,
+      "label_psi": {
+        "AV": 0.0036,
+        "AC": 0.0248,
+        "PR": 0.0582,
+        "UI": 0.0098,
+        "S": 0.031,
+        "C": 0.0594,
+        "I": 0.0831,
+        "A": 0.3611
+      },
+      "max_label_psi": 0.3611,
+      "performance": {
+        "mean_metric_accuracy": 0.8313,
+        "exact_vector_match": 0.3282,
+        "base_score_mae": 1.1357,
+        "severity_accuracy": 0.5885
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2025Q3",
+      "n": 11713,
+      "labelled_share": 0.9178,
+      "psi_description_length": 0.354,
+      "psi_predicted_severity": 0.0249,
+      "oov_rate": 0.2112,
+      "mean_confidence": 0.896,
+      "cna_label_share": 0.5433,
+      "linux_kernel_share": 0.113,
+      "label_psi": {
+        "AV": 0.0079,
+        "AC": 0.0249,
+        "PR": 0.0771,
+        "UI": 0.0423,
+        "S": 0.003,
+        "C": 0.0297,
+        "I": 0.0314,
+        "A": 0.2101
+      },
+      "max_label_psi": 0.2101,
+      "performance": {
+        "mean_metric_accuracy": 0.8316,
+        "exact_vector_match": 0.326,
+        "base_score_mae": 1.1074,
+        "severity_accuracy": 0.6064
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2025Q4",
+      "n": 12783,
+      "labelled_share": 0.8737,
+      "psi_description_length": 0.3861,
+      "psi_predicted_severity": 0.0072,
+      "oov_rate": 0.2741,
+      "mean_confidence": 0.8915,
+      "cna_label_share": 0.5829,
+      "linux_kernel_share": 0.1415,
+      "label_psi": {
+        "AV": 0.0068,
+        "AC": 0.0359,
+        "PR": 0.0501,
+        "UI": 0.037,
+        "S": 0.0057,
+        "C": 0.0405,
+        "I": 0.0559,
+        "A": 0.1714
+      },
+      "max_label_psi": 0.1714,
+      "performance": {
+        "mean_metric_accuracy": 0.8287,
+        "exact_vector_match": 0.314,
+        "base_score_mae": 1.2023,
+        "severity_accuracy": 0.5905
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2026Q1",
+      "n": 15150,
+      "labelled_share": 0.9543,
+      "psi_description_length": 0.5413,
+      "psi_predicted_severity": 0.0392,
+      "oov_rate": 0.1685,
+      "mean_confidence": 0.8889,
+      "cna_label_share": 0.5785,
+      "linux_kernel_share": 0.0425,
+      "label_psi": {
+        "AV": 0.017,
+        "AC": 0.0491,
+        "PR": 0.0188,
+        "UI": 0.0757,
+        "S": 0.0001,
+        "C": 0.0221,
+        "I": 0.0255,
+        "A": 0.1409
+      },
+      "max_label_psi": 0.1409,
+      "performance": {
+        "mean_metric_accuracy": 0.8335,
+        "exact_vector_match": 0.3102,
+        "base_score_mae": 1.1377,
+        "severity_accuracy": 0.5807
+      },
+      "status": "alert"
+    },
+    {
+      "window": "2026Q2",
+      "n": 20685,
+      "labelled_share": 0.9434,
+      "psi_description_length": 0.5297,
+      "psi_predicted_severity": 0.044,
+      "oov_rate": 0.1503,
+      "mean_confidence": 0.8775,
+      "cna_label_share": 0.7101,
+      "linux_kernel_share": 0.0927,
+      "label_psi": {
+        "AV": 0.0066,
+        "AC": 0.0715,
+        "PR": 0.041,
+        "UI": 0.0415,
+        "S": 0.001,
+        "C": 0.0356,
+        "I": 0.0273,
+        "A": 0.2302
+      },
+      "max_label_psi": 0.2302,
+      "performance": {
+        "mean_metric_accuracy": 0.8056,
+        "exact_vector_match": 0.2652,
+        "base_score_mae": 1.2842,
+        "severity_accuracy": 0.5405
+      },
+      "status": "alert"
+    }
+  ]
+}

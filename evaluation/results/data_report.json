@@ -1,0 +1,133 @@
+{
+  "validation": {
+    "n_raw": 185182,
+    "dropped": {
+      "rejected_or_disputed": 7362,
+      "description_too_short": 85
+    },
+    "n_clean": 177735,
+    "n_with_vector": 171290,
+    "formula_mismatches": 0,
+    "formula_checked": 171290,
+    "issues": []
+  },
+  "rows_per_split": {
+    "monitor": 60331,
+    "train": 53848,
+    "test": 43193,
+    "val": 20363
+  },
+  "labelled_rows_per_split": {
+    "monitor": 55891,
+    "train": 53751,
+    "test": 41743,
+    "val": 19905
+  },
+  "label_source_per_split": {
+    "monitor": {
+      "cna": 37268,
+      "nvd": 18623
+    },
+    "test": {
+      "cna": 21970,
+      "nvd": 19773
+    },
+    "train": {
+      "cna": 3551,
+      "nvd": 50200
+    },
+    "val": {
+      "cna": 7747,
+      "nvd": 12158
+    }
+  },
+  "missing_vector_share_per_split": {
+    "monitor": 0.0736,
+    "test": 0.0336,
+    "train": 0.0018,
+    "val": 0.0225
+  },
+  "cwe_labelled_share": 0.9354488423776971,
+  "n_distinct_cwe": 700,
+  "kev_rows": 768,
+  "description_chars": {
+    "count": 177735.0,
+    "mean": 392.7,
+    "std": 409.8,
+    "min": 40.0,
+    "25%": 194.0,
+    "50%": 292.0,
+    "75%": 451.0,
+    "max": 3997.0
+  },
+  "class_distribution_train": {
+    "AV": {
+      "N": 0.7407,
+      "L": 0.2334,
+      "A": 0.0174,
+      "P": 0.0085
+    },
+    "AC": {
+      "L": 0.9618,
+      "H": 0.0382
+    },
+    "PR": {
+      "N": 0.5741,
+      "L": 0.3216,
+      "H": 0.1043
+    },
+    "UI": {
+      "N": 0.6601,
+      "R": 0.3399
+    },
+    "S": {
+      "U": 0.8106,
+      "C": 0.1894
+    },
+    "C": {
+      "H": 0.5769,
+      "L": 0.2169,
+      "N": 0.2062
+    },
+    "I": {
+      "H": 0.4894,
+      "N": 0.2978,
+      "L": 0.2128
+    },
+    "A": {
+      "H": 0.574,
+      "N": 0.4084,
+      "L": 0.0176
+    }
+  },
+  "severity_distribution_per_split": {
+    "monitor": {
+      "CRITICAL": 0.1302,
+      "HIGH": 0.3937,
+      "LOW": 0.0279,
+      "MEDIUM": 0.4481,
+      "NONE": 0.0001
+    },
+    "test": {
+      "CRITICAL": 0.1306,
+      "HIGH": 0.3563,
+      "LOW": 0.0212,
+      "MEDIUM": 0.4918,
+      "NONE": 0.0
+    },
+    "train": {
+      "CRITICAL": 0.1652,
+      "HIGH": 0.3912,
+      "LOW": 0.0166,
+      "MEDIUM": 0.427,
+      "NONE": 0.0
+    },
+    "val": {
+      "CRITICAL": 0.1235,
+      "HIGH": 0.3535,
+      "LOW": 0.0199,
+      "MEDIUM": 0.503,
+      "NONE": 0.0
+    }
+  }
+}

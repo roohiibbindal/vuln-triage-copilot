@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulntriage"
+version = "0.1.0"
+description = "Predict CVSS v3.1 vectors from CVE descriptions, retrieve CWE weaknesses and generate grounded triage reports with a local LLM."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Roohii Bbindal" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: needs trained artifacts or downloads models (deselect with -m 'not slow')",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

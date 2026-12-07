@@ -1,0 +1,58 @@
+# Train once on the host (or with the `pipeline` profile), then: docker compose up --build
+services:
+  api:
+    build: .
+    image: vuln-triage-copilot:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VT_LLM_BACKEND: ${VT_LLM_BACKEND:-transformers}
+      # Reach an Ollama server running on the host machine
+      VT_OLLAMA_URL: ${VT_OLLAMA_URL_DOCKER:-http://host.docker.internal:11434}
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./evaluation:/app/evaluation
+      - api-logs:/app/logs
+      - hf-cache:/hf-cache
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 15
+      start_period: 90s
+
+  ui:
+    image: vuln-triage-copilot:latest
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      VT_API_URL: http://api:8000
+    command: ["streamlit", "run", "app/streamlit_app.py", "--server.address=0.0.0.0", "--server.port=8501",
+              "--server.headless=true"]
+    ports:
+      - "8501:8501"
+
+  # Optional: run the full data + training pipeline inside the container.
+  #   docker compose --profile pipeline run --rm pipeline
+  pipeline:
+    image: vuln-triage-copilot:latest
+    profiles: ["pipeline"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./evaluation:/app/evaluation
+      - ./mlruns:/app/mlruns
+      - hf-cache:/hf-cache
+    command: ["bash", "-c", "python scripts/download_data.py && python scripts/preprocess.py && python scripts/train_classical.py && python scripts/train_transformer.py --variant frozen && python scripts/train_transformer.py --variant finetune && python scripts/compare_models.py && python scripts/train_cwe_classifier.py && python scripts/build_index.py && python scripts/tune_fusion.py"]
+
+volumes:
+  hf-cache:
+  api-logs:

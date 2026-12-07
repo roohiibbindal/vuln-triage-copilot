@@ -1,0 +1,71 @@
+# Central configuration. Paths are relative to the project root.
+# Environment variables (see .env.example) override the llm/api sections.
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  models_dir: models
+  results_dir: evaluation/results
+  figures_dir: evaluation/figures
+  logs_dir: logs
+  mlflow_dir: mlruns
+
+data:
+  # NVD publication window to download (inclusive start, exclusive end).
+  nvd_start: "2022-01-01"
+  nvd_end: "2026-07-01"
+  # Temporal split boundaries on the CVE published date.
+  train_end: "2024-01-01"   # train: [nvd_start, train_end)
+  val_end: "2024-07-01"     # val:   [train_end, val_end)
+  test_end: "2025-07-01"    # test:  [val_end, test_end); later data = "monitoring" window
+  min_description_chars: 40
+  random_seed: 42
+
+classical:
+  tfidf_word_max_features: 60000
+  tfidf_char_max_features: 60000
+  cv_folds: 3
+  logreg_C_grid: [0.5, 1.0, 2.0, 4.0]
+
+transformer:
+  base_model: sentence-transformers/all-MiniLM-L6-v2
+  max_length: 160
+  batch_size: 32
+  epochs: 2
+  # Embeddings + the lowest N transformer layers stay frozen during fine-tuning (CPU budget).
+  freeze_layers: 2
+  learning_rate: 8.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.06
+  # Subsample the training split for fine-tuning (null = all 53.7k rows, ~50 min on 2 CPU cores).
+  # A 16k-row run is kept as an experiment: evaluation/results/transformer_finetune_16k_results.json
+  max_train_rows: null
+
+rag:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker_model: cross-encoder/ms-marco-MiniLM-L6-v2
+  bm25_weight: 0.5
+  candidates_per_retriever: 30
+  rerank_top_n: 20
+  # Decided by scripts/evaluate_retrieval.py (see evaluation/results/retrieval_results.json).
+  use_rerank: false
+  use_classifier: true
+  final_top_k: 5
+  eval_queries: 400
+
+llm:
+  backend: transformers          # transformers | ollama | none
+  hf_model: Qwen/Qwen2.5-0.5B-Instruct
+  ollama_model: qwen2.5:1.5b
+  ollama_url: http://localhost:11434
+  max_new_tokens: 380
+  temperature: 0.0
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+monitoring:
+  reference_split: train
+  psi_bins: 10
+  psi_alert: 0.2
