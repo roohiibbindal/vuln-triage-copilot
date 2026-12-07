@@ -5,7 +5,6 @@ finds the most likely **CWE weaknesses**, and a **local LLM** writes a triage re
 those weaknesses. Trained and evaluated on 177k real NVD records with a strictly temporal split.
 
 ![Dashboard](screenshots/01_main_dashboard.png)
----
 
 ## Problem
 
