@@ -419,19 +419,6 @@ docker compose down
 Run the whole pipeline inside the container instead:
 `docker compose --profile pipeline run --rm pipeline`.
 
-### 17. Upload to GitHub
-
-```bat
-git init
-git add .
-git commit -m "Vulnerability Triage Copilot: CVSS prediction, CWE retrieval, grounded LLM reports"
-git branch -M main
-git remote add origin https://github.com/<your-username>/vuln-triage-copilot.git
-git push -u origin main
-```
-
-`.gitignore` keeps `data\`, `models\`, `mlruns\`, `logs\` and `.env` out of the repository.
-
 ## API
 
 Interactive docs are served at `/docs`. Every body is validated by Pydantic (`api/schemas.py`).
@@ -454,48 +441,6 @@ curl -X POST http://127.0.0.1:8000/triage -H "Content-Type: application/json" -d
 
 Errors: invalid input returns 422, an unknown model returns 400, and missing trained artifacts
 return 503.
-
-## Testing
-
-`pytest` runs 43 tests. Of these, 39 are unit and API tests that need no trained models (run in CI),
-and 4 are integration tests against the trained artifacts. The tests cover:
-* the CVSS formula against reference vectors, and constrained decoding;
-* NVD record flattening and validation rules;
-* CWE XML parsing, including the leakage exclusion;
-* chunking, RRF, hybrid and kNN retrieval (using a deterministic hashing encoder);
-* PSI;
-* LLM output parsing, repair, retry, fallback and hallucination flags (using a fake backend);
-* API validation and error codes;
-* an end-to-end triage on real models.
-
-## Limitations
-
-* **Severity accuracy is 65%.** This is a first-pass triage aid. An analyst should confirm the
-  vector before it is used for SLAs, especially when `min_confidence` is low (the UI shows it).
-* **Thin descriptions cannot be scored reliably.** Text like "data races can occur in unlock"
-  carries almost no CVSS evidence, and these make up most of the largest errors
-  (`classical_worst_errors.csv`).
-* **Labels mix NVD and vendor scoring practice.** Vendor-scored CVEs are predicted noticeably
-  worse.
-* **The score distribution treats the eight metrics as independent.** They are not: C, I and A are
-  correlated.
-* **LLM quality is limited by a 0.5B model on CPU.** About 28 s per report. The grounding checks
-  are lexical and structural, not a full fact check. The evaluation set has 25 CVEs.
-* **Fusion weights tuned on validation did not transfer cleanly to test** (see the retrieval
-  results). The LogReg C grid ends at its best value.
-* No exploit-likelihood model. KEV is used as a flag, not predicted.
-* The NVD data changes daily, so re-downloading gives slightly different counts.
-
-## Future improvements
-
-* Fine-tune a security-domain encoder (SecureBERT, CySecBERT), or all layers on a GPU, and model
-  the C/I/A dependency jointly (a structured output head).
-* Train with label-source awareness, either by weighting NVD labels or adding a source token, and
-  check calibration (temperature scaling) so confidence can drive routing.
-* Add exploit-likelihood prediction (EPSS-style) using KEV as a positive label.
-* Retrain on a schedule when the label-performance monitor alerts, and add a quarterly
-  champion/challenger evaluation.
-* Use a larger local LLM (Qwen2.5-3B, quantised via Ollama), with NLI-based faithfulness scoring.
 
 ## Repository layout
 
